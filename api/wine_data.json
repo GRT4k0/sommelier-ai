@@ -1,0 +1,68 @@
+{
+ "cab": {
+  "keywords": "blackberries blackberry cab cassis verdot cabs prune cabernets champoux cabernet espresso tannins mocha franc cigar oakville merlot tobacco currant blueberry petit chocolaty tannic char cult cedar briary black elderberry blueberries",
+  "reviews": 8838,
+  "median_price_usd": 38.0,
+  "tier": 3
+ },
+ "syrah": {
+  "keywords": "syrahs blackberries blackberry syrah espresso meat elderberry beef boysenberry blueberry barossa blueberries mocha prune bacon shiraz cassis char cola tannins plummy fruit asphalt leather black inky huckleberry peppercorns tar purple",
+  "reviews": 4616,
+  "median_price_usd": 34.0,
+  "tier": 2
+ },
+ "merlot": {
+  "keywords": "merlot blackberry merlots blackberries espresso tannins chocolaty mocha cassis prune char cola fruit cherry blueberry tobacco verdot black raspberry franc cherries tannic currant red cigar plum cocoa oak cabernet licorice",
+  "reviews": 2895,
+  "median_price_usd": 24.0,
+  "tier": 2
+ },
+ "pinot": {
+  "keywords": "pommard pinots beaune pomegranates cola nuits sagebrush sassafras kalamata pinot persimmons blackberry mulberry dijon cranberry blackberries raspberry corton noirs dundee chaparral georges tannins cherries cherry pomegranate fruit rust beet elderberry",
+  "reviews": 12277,
+  "median_price_usd": 42.0,
+  "tier": 3
+ },
+ "chard": {
+  "keywords": "chard chards chardonnays meursault browned pineapples unoaked mangoes lobster buttercream dijon chardonnay chablis corton oaky gravenstein blancs apples pear acidity fruit apple popcorn beaune crus oak ripe curd gala malolactic",
+  "reviews": 10867,
+  "median_price_usd": 26.0,
+  "tier": 2
+ },
+ "sauvb": {
+  "keywords": "sauv sancerre pouilly gooseberries blanc marlborough feline millon gooseberry sauvignon grassiness lime bell leyda fruit acidity blancs green fum citrus scallion pea crisp zealand melon passion grapefruit lemons casablanca fresh",
+  "reviews": 4574,
+  "median_price_usd": 18.0,
+  "tier": 1
+ },
+ "riesling": {
+  "keywords": "kabinett tlese auslese mosel rieslings riesling semidry lanolin saffron lime dry acidity lemon apples stonefruit fruit pollen apple peach sweet fresh pear citrus ripe nose mirabelle botrytis struck yellow long",
+  "reviews": 4773,
+  "median_price_usd": 22.0,
+  "tier": 1
+ },
+ "gewurz": {
+  "keywords": "gewurztraminer gew rztraminer lychee dry fruit mirabelle sweet acidity spice peach rich honeysuckle ripe nose rose fresh medium sweetness floral spicy lemon phenolic potpourri honey citrus pear balanced freshness peachy",
+  "reviews": 940,
+  "median_price_usd": 22.0,
+  "tier": 2
+ },
+ "rose": {
+  "keywords": "cinsault ros dre mourv nacional touriga syrah provence grenache raspberry franc acidity red strawberry merlot fruit tes crisp light currant ripe fresh fruity fruits dry cabernet cherry bright hull color",
+  "reviews": 3220,
+  "median_price_usd": 16.0,
+  "tier": 1
+ },
+ "brut": {
+  "keywords": "cava nero champagne meunier perlage champagnes brut dosage autolytic autolysis reims montagne aube ros pinot bead sparkler apple acidity chardonnay fruit foamy mousse dry noir frothy crisp nonvintage blancs bubbles",
+  "reviews": 3279,
+  "median_price_usd": 35.0,
+  "tier": 3
+ },
+ "moscato": {
+  "keywords": "asti moscato muscat sweet lychee foamy apricot frothy fruit peach honey desserts orange honeysuckle white acidity dessert perlage jasmine fresh soft lemon creamy floral citrus candied yellow light rich dry",
+  "reviews": 457,
+  "median_price_usd": 15.0,
+  "tier": 1
+ }
+}

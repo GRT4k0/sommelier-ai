@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sommelier AI</title>
+<style>
+:root{--wine:#6d1a36;--cream:#f7f1e6;--ink:#26222a;--gold:#b08d45}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--wine);color:var(--cream);padding:28px 20px}h1,h2,h3{font-family:Georgia,serif;margin:.2em 0}
+main,header div{max-width:760px;margin:auto}main{padding:20px}
+button,select{font:inherit;padding:9px 14px;margin:4px 4px 4px 0;border:1px solid var(--gold);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+button.on{background:var(--wine);color:#fff}
+article{border-top:3px solid var(--gold);background:#fff;padding:16px;margin:16px 0}
+small{display:block}label{display:inline-block;margin-right:10px}
+</style></head><body>
+<header><div><h1>Sommelier AI</h1><p>Find a wine for your dish, or a dish for your bottle.</p></div></header>
+<main>
+<nav><button id="food">Find wine for my food</button><button id="wine">Find food for my wine</button></nav>
+<p><select id="item" aria-label="Choose an item"></select><button id="go">Show pairings</button></p>
+<details><summary>My preferences</summary>
+<label>Wine style <select id="style"><option value="">Any</option><option>red</option><option>white</option><option>rosé</option><option>sparkling</option><option>sweet</option></select></label>
+<label>Budget <select id="budget"><option value="">Any</option><option value="1">Budget</option><option value="2">Up to mid</option><option value="3">Premium</option></select></label>
+<label>Cuisine <select id="cuisine"><option value="">Any</option><option>Pakistani</option><option>Italian</option><option>French</option><option>International</option></select></label>
+<label>Flavour <select id="flavour"><option value="">Any</option><option>smoky</option><option>fresh</option><option>herbs</option><option>sweet</option><option>aromatic</option></select></label>
+<label><input type="checkbox" id="vegetarian"> Vegetarian dishes only</label></details>
+<div id="out" aria-live="polite"></div>
+<details><summary>About this project</summary><p>Ranking combines hand-written pairing rules, TF-IDF cosine similarity, your preferences and your session feedback. The score is a heuristic index, not a probability or an expert rating. Gemini only writes the explanation. The starter catalogue was written by hand.</p></details>
+</main><script>
+const $=id=>document.getElementById(id), fb={};let cat,dir="food";
+const api=async(u,b)=>{const r=await fetch(u,b&&{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw Error((await r.json()).detail);return r.json()};
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+function mode(d){dir=d;for(const x of ["food","wine"])$(x).className=x==d?"on":"";$("item").replaceChildren(...cat[d+"s"].map(i=>new Option(i.name,i.id)));$("out").replaceChildren()}
+async function run(){
+ const id=$("item").value,prefs={vegetarian:$("vegetarian").checked};
+ for(const k of ["style","cuisine","flavour"])prefs[k]=$(k).value;prefs.budget=+$("budget").value;
+ try{
+  const list=await api("/api/recommend",{direction:dir,id,prefs,feedback:fb});$("out").replaceChildren();
+  list.forEach((r,n)=>{
+   const a=el("article","",$("out"));el("h3",`${r.name}: ${r.score}/100`,a);
+   el("small",n?"Alternative pairing":"Top pairing",a);
+   el("small",dir=="food"?`${r.style}; acidity ${r.acid}, tannin ${r.tannin}, body ${r.body}, sweetness ${r.sweet} (of 5)`:`${r.cuisine}, ${r.method}`,a);
+   el("p",r.reasons.join("; "),a);el("small",`Rule score ${r.rule_score}, text similarity ${r.similarity}`,a);
+   const food=dir=="food"?id:r.id,wine=dir=="food"?r.id:id,key=food+"|"+wine,out=document.createElement("p");
+   el("button","Explain this pairing",a).onclick=async()=>{out.textContent="Writing explanation…";try{const x=await api("/api/explain",{food,wine});out.textContent=`${x.source}: ${x.text}`}catch(e){out.textContent=e.message}};
+   el("button","Useful",a).onclick=()=>{fb[key]=6;run()};
+   el("button","Unsuitable",a).onclick=()=>{fb[key]=-25;run()};
+   const s=el("select","",a);s.setAttribute("aria-label","Rating");["Rate",1,2,3,4,5].forEach(v=>s.append(new Option(v,v)));
+   s.onchange=()=>{fb[key]=(s.value-3)*4||0;run()};a.append(out)})
+ }catch(e){$("out").textContent=e.message||"Could not reach the server. Try again."}
+}
+$("food").onclick=()=>mode("food");$("wine").onclick=()=>mode("wine");$("go").onclick=run;
+api("/api/catalog").then(c=>{cat=c;mode("food")}).catch(()=>$("out").textContent="Could not load the catalogue. Reload the page.");
+</script></body></html>
